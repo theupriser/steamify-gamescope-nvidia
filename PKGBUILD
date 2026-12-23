@@ -118,9 +118,11 @@ prepare() {
 }
 
 build() {
+  # The bundled wlroots builds with -Werror, and a newer libinput adds a switch type it doesn't handle.
   arch-meson gamescope build \
     -Dforce_fallback_for=glm,stb,libdisplay-info,libliftoff,vkroots \
-    -Dpipewire=enabled
+    -Dpipewire=enabled \
+    -Dwlroots:werror=false
   meson compile -C build
 }
 
