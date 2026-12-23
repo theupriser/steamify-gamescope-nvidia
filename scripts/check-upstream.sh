@@ -1,5 +1,5 @@
 #!/bin/bash
-# Is there a newer gamescope than UPSTREAM_VERSION, and does the patch still apply to it?
+# Is there a newer gamescope than UPSTREAM_VERSION, and do the patches still apply to it?
 # Prints key=value lines (also appended to $GITHUB_OUTPUT when set): latest, current, newer (yes/no), applies (yes/no/n.a.).
 # usage: scripts/check-upstream.sh
 set -u
@@ -17,7 +17,11 @@ if [[ "$(printf '%s\n%s\n' "$current" "$latest" | sort -V | tail -1)" == "$lates
     work=$(mktemp -d)
     trap 'rm -rf "$work"' EXIT
     git -c advice.detachedHead=false clone -q --depth 1 --branch "$latest" https://github.com/ValveSoftware/gamescope.git "$work/gamescope" || exit 1
-    if git -C "$work/gamescope" apply --check "$PWD/gamescope-gbm-scanout.patch" 2>/dev/null; then applies=yes; else applies=no; fi
+    # In the PKGBUILD's order, each on top of the one before.
+    applies=yes
+    for p in gamescope-gbm-scanout gamescope-ui-native gamescope-nvidia-alpha-composition; do
+        git -C "$work/gamescope" apply "$PWD/$p.patch" 2>/dev/null || { applies=no; break; }
+    done
 fi
 
 out="current=$current

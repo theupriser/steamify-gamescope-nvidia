@@ -20,6 +20,12 @@ A second, small patch of ours (`gamescope-ui-native.patch`) keeps Steam's UI X s
 which `gamescope-session-cachyos` passes, Steam otherwise sets its interface to 1920x1080, a scaled-up picture on bigger or
 non-16:9 displays. It is on by default; `gamescope_xwayland_ui_native=0` in gamescope's environment turns it off.
 
+A third patch (`gamescope-nvidia-alpha-composition.patch`) fixes artifacts that clear when the mouse moves
+([ValveSoftware/gamescope#1964](https://github.com/ValveSoftware/gamescope/issues/1964)): on NVIDIA, a frame with a
+see-through layer on top is composited by gamescope instead of being blended on hardware planes. It is
+[60plus's patch](https://github.com/60plus/SteamOS_Nvidia_Installer) (MIT, notice in the file), adapted to gamescope 3.17.1.
+It is on by default; `GAMESCOPE_NVIDIA_COMPOSITE_ALPHA=0` in gamescope's environment turns it off.
+
 ## Supported cards
 
 NVIDIA GTX 16 / RTX 20-series or newer (Turing and later). That is what NVIDIA's open kernel driver supports.
